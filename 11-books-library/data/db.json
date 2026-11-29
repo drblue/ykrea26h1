@@ -146,6 +146,16 @@
       "name": "J.K. Rowling",
       "date_of_birth": "1965-07-31",
       "id": 12
+    },
+    {
+      "name": "J.R.R. Tolkien",
+      "date_of_birth": "1892-01-03",
+      "id": 13
+    },
+    {
+      "name": "Thomas A. Anderson",
+      "date_of_birth": "1337-01-01",
+      "id": 14
     }
   ]
 }

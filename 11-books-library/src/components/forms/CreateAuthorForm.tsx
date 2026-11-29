@@ -5,13 +5,18 @@ import useCreateAuthor from "../../hooks/useCreateAuthor";
 import type { NewAuthor } from "../../services/BooksAPI.types";
 
 const CreateAuthorForm = () => {
-	const { handleSubmit, register, formState: { errors } } = useForm<NewAuthor>();
+	const { handleSubmit, register, reset, formState: { errors, isSubmitting } } = useForm<NewAuthor>();
 	const createAuthorMutation = useCreateAuthor();
 
 	const onCreateAuthorSubmit: SubmitHandler<NewAuthor> = (data) => {
 		console.log("Submitted (and validated) data:", data);
 
-		createAuthorMutation.mutate(data);
+		createAuthorMutation.mutate(data, {
+			onSuccess: () => {
+				// reset form 💣
+				reset();
+			},
+		});
 	}
 
 	return (
@@ -22,11 +27,17 @@ const CreateAuthorForm = () => {
 					placeholder="Astrid Lindgren"
 					type="text"
 					{...register("name", {
-						minLength: 3,
-						required: true,
+						minLength: {
+							message: "An author has to have at least 3 characters",
+							value: 3,
+						},
+						required: {
+							message: "An author has to have a name",
+							value: true,
+						},
 					})}
 				/>
-				{errors.name && <p className="invalid">Y U ENTER SHORT NAME?!</p>}
+				{errors.name && <p className="invalid">{errors.name.message}</p>}
 			</Form.Group>
 
 			<Form.Group className="mb-3" controlId="date_of_birth">
@@ -34,14 +45,17 @@ const CreateAuthorForm = () => {
 				<Form.Control
 					type="date"
 					{...register("date_of_birth", {
-						required: true,
+						required: {
+							message: "An author has to have been born",
+							value: true,
+						},
 					})}
 				/>
-				{errors.date_of_birth && <p className="invalid">Y U NO IS BORN?!</p>}
+				{errors.date_of_birth && <p className="invalid">{errors.date_of_birth.message}</p>}
 			</Form.Group>
 
 			<div className="d-flex justify-content-end">
-				<Button variant="success" type="submit">
+				<Button variant="success" type="submit" disabled={isSubmitting}>
 					Create
 				</Button>
 			</div>
