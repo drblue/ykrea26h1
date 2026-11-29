@@ -136,6 +136,16 @@
       "date_of_birth": "1775-12-16",
       "books": [],
       "id": 10
+    },
+    {
+      "name": "Astrid Lindgren",
+      "date_of_birth": "1907-11-14",
+      "id": 11
+    },
+    {
+      "name": "J.K. Rowling",
+      "date_of_birth": "1965-07-31",
+      "id": 12
     }
   ]
 }
