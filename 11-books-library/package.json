@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
+    "check": "run-s lint typecheck type-coverage",
     "dev": "vite",
     "lint": "oxlint",
     "preview": "vite preview",
     "server": "json-server --watch data/db.json --port 3000 --delay 1000",
     "test": "vitest",
-    "test:once": "vitest run"
+    "test:once": "vitest run",
+    "typecheck": "tsc -b",
+    "type-coverage": "type-coverage --project tsconfig.app.json --detail --at-least 99"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
@@ -36,13 +39,21 @@
     "@vitejs/plugin-react": "^6.3.0",
     "bootstrap": "^5.3.9",
     "jsdom": "31.0.1",
+    "npm-run-all2": "^9.1.0",
     "oxlint": "^1.94.0",
     "sass": "1.77.6",
+    "type-coverage": "^2.31.2",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "5.1.1"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "type-coverage-core": {
+      "typescript": "npm:@typescript/typescript6@6.0.2",
+      "minimatch": "11.0.1"
+    }
   }
 }
