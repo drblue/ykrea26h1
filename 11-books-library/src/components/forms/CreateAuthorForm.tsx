@@ -27,6 +27,7 @@ const CreateAuthorForm = () => {
 					placeholder="Astrid Lindgren"
 					type="text"
 					{...register("name", {
+						setValueAs: (value: string) => value.trim(),
 						minLength: {
 							message: "An author has to have at least 3 characters",
 							value: 3,
