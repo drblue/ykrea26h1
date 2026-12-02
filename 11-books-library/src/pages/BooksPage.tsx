@@ -1,4 +1,6 @@
+import Card from "react-bootstrap/Card";
 import WarningAlert from "../components/alerts/WarningAlert";
+import CreateBookForm from "../components/forms/CreateBookForm";
 import BookList from "../components/lists/BookList";
 import useBooks from "../hooks/useBooks";
 
@@ -19,6 +21,16 @@ const BooksPage = () => {
 			{isLoading && <p>Loading books...</p>}
 
 			{books && <BookList books={books} />}
+
+			<hr className="mb-5" />
+
+			<Card>
+				<Card.Body>
+					<Card.Title>Create Book</Card.Title>
+
+					<CreateBookForm />
+				</Card.Body>
+			</Card>
 		</>
 	);
 };

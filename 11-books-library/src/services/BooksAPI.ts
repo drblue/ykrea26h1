@@ -124,7 +124,7 @@ export const deleteBook = async (book_id: number) => {
 /**
  * Get all authors
  */
-export const getAuthors = () => {
+export const getAuthors = async () => {
 	return get<Author[]>("/authors");
 };
 

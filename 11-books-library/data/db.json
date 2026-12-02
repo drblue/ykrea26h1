@@ -83,6 +83,13 @@
       "published": 1792,
       "pages": 650,
       "id": 12
+    },
+    {
+      "title": "Matrix - Best advice for cozy living",
+      "authorId": 14,
+      "pages": "1337",
+      "published": 1999,
+      "id": 13
     }
   ],
   "authors": [
@@ -156,6 +163,11 @@
       "name": "Thomas A. Anderson",
       "date_of_birth": "1337-01-01",
       "id": 14
+    },
+    {
+      "name": "Selma Lagerlöf",
+      "date_of_birth": "1858-11-20",
+      "id": 15
     }
   ]
 }
