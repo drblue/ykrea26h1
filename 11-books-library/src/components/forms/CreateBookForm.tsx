@@ -13,8 +13,6 @@ const CreateBookForm = () => {
 	const createBookMutation = useCreateBook();
 
 	const onCreateBookSubmit: SubmitHandler<NewBook> = (data) => {
-		console.log("Submitted (and validated) data:", data);
-
 		createBookMutation.mutate(data, {
 			onSuccess: () => {
 				// reset form 💣
@@ -39,7 +37,7 @@ const CreateBookForm = () => {
 							value: 3,
 						},
 						required: {
-							message: "An book has to have a name",
+							message: "An book has to have a title",
 							value: true,
 						},
 					})}
@@ -87,6 +85,7 @@ const CreateBookForm = () => {
 							message: "An book has to have pages",
 							value: true,
 						},
+						valueAsNumber: true,
 					})}
 				/>
 				{errors.pages && <p className="invalid">{errors.pages.message}</p>}
