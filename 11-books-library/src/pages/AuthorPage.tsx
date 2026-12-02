@@ -1,7 +1,9 @@
+import Card from "react-bootstrap/Card";
 import { useParams } from "react-router";
 import WarningAlert from "../components/alerts/WarningAlert";
-import useAuthor from "../hooks/useAuthor";
+import CreateBookForm from "../components/forms/CreateBookForm";
 import BookList from "../components/lists/BookList";
+import useAuthor from "../hooks/useAuthor";
 
 const AuthorPage = () => {
 	const { id } = useParams();
@@ -27,6 +29,16 @@ const AuthorPage = () => {
 
 					<h2>Books</h2>
 					<BookList books={author.books} />
+
+					<hr className="mb-5" />
+
+					<Card>
+						<Card.Body>
+							<Card.Title>Create Book</Card.Title>
+
+							<CreateBookForm authorId={authorId} />
+						</Card.Body>
+					</Card>
 				</>
 			)}
 		</>

@@ -7,12 +7,21 @@ import type { NewBook } from "../../services/BooksAPI.types";
 
 const currentYear = new Date().getFullYear();
 
-const CreateBookForm = () => {
+interface CreateBookFormProps {
+	authorId?: number;
+}
+
+const CreateBookForm = ({ authorId }: CreateBookFormProps) => {
 	const { handleSubmit, register, reset, formState: { errors, isSubmitting } } = useForm<NewBook>();
 	const { data: authors } = useAuthors();
 	const createBookMutation = useCreateBook();
 
-	const onCreateBookSubmit: SubmitHandler<NewBook> = (data) => {
+	const onCreateBookSubmit: SubmitHandler<NewBook> = (formData) => {
+		// console.log("Submitted formdata:", formData);
+
+		const data = authorId ? { ...formData, authorId } : formData;
+		// console.log("Data that will be mutated:", data);
+
 		createBookMutation.mutate(data, {
 			onSuccess: () => {
 				// reset form 💣
@@ -45,7 +54,7 @@ const CreateBookForm = () => {
 				{errors.title && <p className="invalid">{errors.title.message}</p>}
 			</Form.Group>
 
-			<Form.Group className="mb-3" controlId="authorId">
+			{!authorId && <Form.Group className="mb-3" controlId="authorId">
 				<Form.Label>Author</Form.Label>
 				<Form.Select
 					disabled={!sortedAuthors}
@@ -69,7 +78,7 @@ const CreateBookForm = () => {
 					)}
 				</Form.Select>
 				{errors.authorId && <p className="invalid">{errors.authorId.message}</p>}
-			</Form.Group>
+			</Form.Group>}
 
 			<Form.Group className="mb-3" controlId="pages">
 				<Form.Label>Pages</Form.Label>
